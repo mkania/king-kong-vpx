@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "BiplaneSign.png",
+  "width": 1024,
+  "height": 720,
+  "alpha_test": 0.5,
+  "opaque": false
+}

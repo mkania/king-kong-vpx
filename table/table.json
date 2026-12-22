@@ -808,6 +808,8 @@
     "GongGlow",
     "ClearRamp",
     "IslandJackpot",
+    "SkullPlastic",
+    "BiplaneSign",
     "ClearRampEdges",
     "ShooterRail",
     "ApronCover",
@@ -1221,6 +1223,9 @@
     "BPSpot175ArmR",
     "BPField177",
     "BPWall177",
+    "BiplaneSignLit139",
+    "BiplaneSignLit138",
+    "IslandJackpotLit136",
     "BP177Lamp0"
   ],
   "collections": [

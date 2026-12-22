@@ -52,6 +52,10 @@ These parts of the table were changed. Every other part, image, sound and mesh i
 - The textures of the two spinners, the four KONG drop targets and eight standup targets
 - The train guide wires' mesh and guide wall
 - The playfield image (sharpened)
+- The back panel's image and its four light layers
+- The ISLAND JACKPOT sign's image, mesh and arrow light
+- New parts: the biplane sign and the skull plastic, plus the lit overlays for the two signs
+- Three playfield lights (lamps 136, 138 and 139) are hidden, because the signs show those lamps now
 
 ### Train dump
 
@@ -116,6 +120,23 @@ The two straight wires in front of the train ran on toward the center spinner an
 - The whole playfield image is sharpened with Real-ESRGAN (the anime/cartoon model): the original image was shrunk to a quarter and enlarged 4x again, to 3608x8192. Outlines, lettering and colors are much cleaner. The art itself is the table's own; no other images were added.
 - Text that was already unreadable in the original (for example "800ft" and the small print under ISLAND JACKPOT) stays garbled, and a few small drawings look slightly restyled.
 
+### Back panel
+
+- The back panel art is sharpened with Real-ESRGAN, and its cutouts and bolt holes are filled in. The filled areas (lower volcano, sky, jungle, waterfall and a few buildings) are painted to match the art around them; they are not Stern's original artwork.
+- The four light layers over the panel are remade to match the new art.
+- The skull plastic (part -92) now stands in front of the left side, cut from a photo of the real machine.
+
+### Biplane sign
+
+- The BIPLANE / SUPER JACKPOT sign (part -84) now stands behind the top of the biplane ramp. Its art is straightened from a photo of the real machine.
+- The BIPLANE star is lamp 139 and the red SUPER JACKPOT light is lamp 138. Before, these two lamps lit the playfield under the ramp.
+
+### ISLAND JACKPOT sign
+
+- The LIGHT ISLAND JACKPOT sign (part -81) has cleaner art from the same photo as the skull. It is slightly larger and sits higher, so it no longer cuts through the metal guide, the bracket and the left ramp.
+- Its arrow is lamp 136. Before, the arrow was painted permanently lit and the lamp lit the playfield beside the sign.
+
+The sign lamps are handled in `Sub BSInput` and `Sub BSDraw` in the script. They were matched by the table's own lamp names.
 ### VPMU start
 
 - The table uses VPMU 1.2.16's start: it makes VPMU's controller and names the game, and the plugin adds `spike2.vbs` itself. VPMU's "this table's script is out of date" notice no longer shows.

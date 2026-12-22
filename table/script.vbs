@@ -5457,6 +5457,9 @@ Sub PadUpdateLamps
             Case 174 : BPInput 1,PadLevel(n)
             Case 175 : BPInput 2,PadLevel(n)
             Case 177 : BPInput 3,PadLevel(n)
+            Case 139 : BSInput 0,PadLevel(n)
+            Case 138 : BSInput 1,PadLevel(n)
+            Case 136 : BSInput 2,PadLevel(n)
             End Select
 
 			' ROM owns this level
@@ -8279,6 +8282,30 @@ Sub BPDraw(ByVal ms)
         End If
     Next
 End Sub
+' Biplane sign (sheet part -84) on top of the biplane ramp. Lamp 139 = BIPLANE star, lamp 138 = SUPER JACKPOT.
+' ISLAND JACKPOT sign (part -81) over the left ramp. Lamp 136 = its arrow.
+Dim bsWant(2),bsHigh(2),bsNow(2),bsDirty : bsDirty=True
+Sub BSInput(ByVal ix,ByVal level)
+    bsWant(ix)=level/255
+    ' Hold pulses shorter than a video frame until the next render.
+    If bsWant(ix)>bsHigh(ix) Then bsHigh(ix)=bsWant(ix)
+    bsDirty=True
+End Sub
+Sub BSDraw(ByVal ms)
+    Dim ix,v
+    bsDirty=False
+    For ix=0 To 2
+        v=bsWant(ix)
+        If bsHigh(ix)>v Then v=bsHigh(ix)
+        bsHigh(ix)=0
+        If bsNow(ix)-ms/60>v Then v=bsNow(ix)-ms/60
+        If v<>bsWant(ix) Then bsDirty=True
+        bsNow(ix)=v
+    Next
+    BiplaneSignLit139.Opacity=100*bsNow(0)
+    BiplaneSignLit138.Opacity=100*bsNow(1)
+    IslandJackpotLit136.Opacity=100*bsNow(2)
+End Sub
 ' End Premium backpanel
 
 Sub PMStart
@@ -8545,6 +8572,7 @@ Sub PMFrame
     If dt<1 Then Exit Sub
     If dt>45 Then dt=45
     If bpDirty Or bpStyle<>ktTemple Or bpBake<>bkOn Then BPDraw dt
+    If bsDirty Then BSDraw dt
     If pmMoving Then PMMove dt
     If pmBlade<>pmBladeGoal Then
         pmBlade=PMStep(pmBlade,pmBladeGoal,dt*1.15)
