@@ -52,6 +52,7 @@ These parts of the table were changed. Every other part, image, sound and mesh i
 - The textures of the two spinners, the four KONG drop targets and eight standup targets
 - The train guide wires' mesh and guide wall
 - The playfield image (sharpened)
+- The left ramp bend's wall height, plus a new invisible cover over it
 - The back panel's image and its four light layers
 - The ISLAND JACKPOT sign's image, mesh and arrow light
 - New parts: the biplane sign and the skull plastic, plus the lit overlays for the two signs
@@ -69,6 +70,24 @@ Settings, near the train code in the script:
 | `PMTipDeg` | `60` | How far the car lifts, in degrees |
 | `PMSlideG` | `.011` | How fast the balls slide out (lower = they ride higher before falling) |
 
+### Left ramp U-turn bend
+
+- Hard shots up the left ramp used to jump over the walls of the clear bend at the top, or hit the biplane ramp crossing above it and roll back. The bend's invisible walls are taller (62 to 78, the most that fits under the biplane ramp), and an invisible cover (CliffBendCover) keeps the ball in. Hard shots now go round the bend and down the wire ramp.
+- Suggested by the Discord community.
+
+### Kong's arm
+
+VPMU (tested on 1.2.17 and 1.3.0) passes Kong's motors only their rest position at start-up, so two of his moves are scripted, timed from a video of the real machine:
+
+- **Train punch:** when the train dumps two or more balls (multiball start), Kong winds up and swings his left arm across the car, and the car tips as the arm lands, 0.6 seconds after the game's signal. Dumps with one ball or none tip at once, as before.
+- **Mode select shake:** while the "select island scene" screen is up, Kong turns and shakes his left arm in bursts. The script recognises the screen by a ball held in the gong VUK while the inserts pulse together.
+
+If the game ever sends real motor levels, the scripted moves switch off. Settings, near `Sub PMServo` in the script:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `KongMoves` | `True` | `False` turns both moves off, and the train always tips at once |
+| `KATipDelay` | `600` | Milliseconds from the dump signal to the car starting to lift |
 ### Right orbit kick target
 
 - When the game fires the kick target (coil 19), the ball is now sent back the way it came: around the loop and out the right orbit. Before, it was pushed down off the target into the gong VUK, which sent it up the ramp.

@@ -8343,11 +8343,105 @@ Sub PMServo(ByVal n,ByVal level)
     ' Stern's calibration screen shows opposite directions for the two shoulder horns.
     ' The raw stops below are the examples in the manual. Travel in degrees is provisional.
     Select Case n
-        Case 0 : pmWant(0)=2+34*PMClamp((232-raw)/99)
-        Case 1 : pmWant(1)=43+74*PMClamp((248-raw)/120)
-        Case 2 : pmWant(2)=71+77*PMClamp((raw-135)/101)
+        Case 0 : kaRest(0)=2+34*PMClamp((232-raw)/99)
+        Case 1 : kaRest(1)=43+74*PMClamp((248-raw)/120)
+        Case 2 : kaRest(2)=71+77*PMClamp((raw-135)/101)
     End Select
-    pmMoving=True
+    ' The first level is the rest position. Any other level means the game is moving Kong itself.
+    If kaFirst(n)<0 Then
+        kaFirst(n)=raw
+    ElseIf Abs(raw-kaFirst(n))>2 Then
+        kaLive=True
+    End If
+    If kaLive Or (kaPunchAt<0 And Not kaShaking) Then pmWant(n)=kaRest(n) : pmMoving=True
+End Sub
+
+' Kong's scripted moves. VPMU 1.2.17 passes only the rest position at start-up, so the two moves
+' below stand in for the game's own. They switch off for good once real motor levels arrive.
+' Punch: when the train dumps two or more balls, he winds up and strikes, and the car tips as the arm lands.
+' Shake: on the "select island scene" screen he turns and shakes his left arm in bursts.
+Const KongMoves = True               ' False = Kong stays still and the train tips at once
+Const KATipDelay = 600               ' ms from the dump coil to the car starting to lift
+Dim kaRest(2),kaFirst(2),kaLive,kaPunchAt,kaTipDue,kaCoil,kaShaking,kaShakeAt,kaHeld,kaSame,kaOdd,kaLast,kaPulsed
+kaRest(0)=5 : kaRest(1)=90 : kaRest(2)=90
+kaFirst(0)=-1 : kaFirst(1)=-1 : kaFirst(2)=-1
+kaLive=False : kaPunchAt=-1 : kaTipDue=-1 : kaCoil=False : kaShaking=False : kaHeld=-1 : kaSame=-1 : kaOdd=-1 : kaLast=-1 : kaPulsed=False
+Sub KAPose(ByVal torso,ByVal arm)
+    If pmWant(0)<>torso Or pmWant(1)<>arm Then pmWant(0)=torso : pmWant(1)=arm : pmMoving=True
+End Sub
+Function KAInCar
+    Dim b
+    KAInCar=0
+    For Each b In gBOT
+        If b.X>600 And b.X<835 And b.Y>390 And b.Y<500 And b.Z>90 And b.Z<160 Then KAInCar=KAInCar+1
+    Next
+End Function
+' The dump coil comes here first. True = the punch has it, and tips the car when the arm lands.
+Function KATakesTip(ByVal state)
+    KATakesTip=False
+    If kaTipDue>=0 Then
+        kaCoil=CBool(state) : KATakesTip=True
+    ElseIf CBool(state) And KongMoves And Not kaLive And pmTrainAt<0 Then
+        If KAInCar>=2 Then
+            kaPunchAt=GameTime : kaTipDue=GameTime+KATipDelay : kaCoil=True : kaShaking=False
+            KATakesTip=True
+        End If
+    End If
+End Function
+' The scene select screen: a ball held in the gong VUK while the inserts all pulse at one level.
+Function KASelecting(ByVal nowMs)
+    Dim n,v,same
+    KASelecting=False
+    If Kicker1.BallCntOver=0 Then kaHeld=-1 : kaSame=-1 : kaOdd=-1 : Exit Function
+    If kaHeld<0 Then kaHeld=nowMs
+    v=CLng(PadLevel(59)) : same=True
+    For Each n In Array(64,73,84,91,99,105,116)
+        If CLng(PadLevel(n))<>v Then same=False : Exit For
+    Next
+    If same Then
+        If kaSame<0 Then kaSame=nowMs : kaPulsed=False : kaLast=v
+        If v<>kaLast Then kaPulsed=True : kaLast=v
+        kaOdd=-1
+    Else
+        If kaOdd<0 Then kaOdd=nowMs
+        If nowMs-kaOdd>250 Or Not kaShaking Then kaSame=-1
+    End If
+    KASelecting=(kaSame>=0 And kaPulsed And nowMs-kaSame>500 And nowMs-kaHeld>2000)
+End Function
+Sub KAFrame(ByVal nowMs)
+    Dim age,k
+    If kaTipDue>=0 And nowMs>=kaTipDue Then
+        kaTipDue=-1
+        PMTipNow True
+        If Not kaCoil Then PMTipNow False
+    End If
+    If Not KongMoves Then Exit Sub
+    If kaLive Then kaPunchAt=-1 : kaShaking=False : Exit Sub
+    If kaPunchAt>=0 Then
+        age=nowMs-kaPunchAt
+        If age<170 Then
+            KAPose 22,72                 ' arm drops back
+        ElseIf age<410 Then
+            KAPose 2,117                 ' winds up, facing out
+        ElseIf age<1700 Then
+            KAPose 36,43                 ' strikes across the car and holds
+        Else
+            kaPunchAt=-1 : KAPose kaRest(0),kaRest(1)
+        End If
+        Exit Sub
+    End If
+    If KASelecting(nowMs) Then
+        If Not kaShaking Then kaShaking=True : kaShakeAt=nowMs
+        age=(nowMs-kaShakeAt) Mod 3000
+        If age>=300 And age<1300 Then
+            k=Int((age-300)/100)
+            If k Mod 2=0 Then KAPose 36,96 Else KAPose 36,72
+        Else
+            KAPose 36,76
+        End If
+    ElseIf kaShaking Then
+        kaShaking=False : KAPose kaRest(0),kaRest(1)
+    End If
 End Sub
 Sub PMTorso(ByVal level) : PMServo 0,level : End Sub
 Sub PMShoulderL(ByVal level) : PMServo 1,level : End Sub
@@ -8449,6 +8543,10 @@ Sub FreeLock_UnHit
 End Sub
 Sub PMTip(ByVal state)
     If Not pmReady Then Exit Sub
+    If KATakesTip(state) Then Exit Sub
+    PMTipNow state
+End Sub
+Sub PMTipNow(ByVal state)
     If pmDump And Not state And pmTrainAt>=0 Then
         If GameTime-pmTrainAt>510 Then pmTrainAt=GameTime-510
     End If
@@ -8573,6 +8671,7 @@ Sub PMFrame
     If dt>45 Then dt=45
     If bpDirty Or bpStyle<>ktTemple Or bpBake<>bkOn Then BPDraw dt
     If bsDirty Then BSDraw dt
+    KAFrame nowMs
     If pmMoving Then PMMove dt
     If pmBlade<>pmBladeGoal Then
         pmBlade=PMStep(pmBlade,pmBladeGoal,dt*1.15)

@@ -253,8 +253,8 @@
   "type": 0,
   "width_bottom": 75.0,
   "width_top": 70.0,
-  "left_wall_height": 62.0,
-  "right_wall_height": 62.0,
+  "left_wall_height": 78.0,
+  "right_wall_height": 78.0,
   "left_wall_height_visible": 50.0,
   "right_wall_height_visible": 50.0
 }
