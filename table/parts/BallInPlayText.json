@@ -1,0 +1,34 @@
+{
+  "$type": "textbox",
+  "timer_enabled": false,
+  "timer_interval": 100,
+  "ui_locked": false,
+  "ui_visible": true,
+  "legacy_layer": 11,
+  "named_layer": "Ramp_Center_King_Kong",
+  "part_group": "Ramp_Center_King_Kong",
+  "alignment": 2,
+  "back_color": 0,
+  "font_color": 16777215,
+  "font": {
+    "name": "Arial",
+    "size": 90000,
+    "weight": 400,
+    "charset": 0,
+    "italic": false,
+    "underline": false,
+    "strikethrough": false
+  },
+  "dmd": false,
+  "intensity_scale": 1.0,
+  "text": "Ball in Play: 0",
+  "transparent": false,
+  "v1": {
+    "x": 779.0,
+    "y": 28.0
+  },
+  "v2": {
+    "x": 979.0,
+    "y": 78.0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "PearlRightTex.webp",
+  "width": 280,
+  "height": 360,
+  "alpha_test": -1.0,
+  "opaque": true
+}

@@ -1,0 +1,31 @@
+{
+  "$type": "gate",
+  "center": {
+    "x": 719.2840576171875,
+    "y": 674.6497192382813
+  },
+  "timer_enabled": false,
+  "timer_interval": 100,
+  "ui_locked": true,
+  "ui_visible": false,
+  "legacy_layer": 5,
+  "named_layer": "Gates_Layer",
+  "part_group": "Gates_Layer",
+  "damping": 0.9850000143051147,
+  "elasticity": 0.30000001192092896,
+  "angle_max": 1.5707963705062866,
+  "angle_min": 0.0,
+  "type": 1,
+  "collidable": true,
+  "friction": 0.019999999552965164,
+  "gravity_factor": 0.25,
+  "show_bracket": false,
+  "visible": false,
+  "height": 50.0,
+  "length": 100.0,
+  "material": "Metal_Black_Powdercoat",
+  "reflection_enabled": true,
+  "rotation": 13.0,
+  "surface": "",
+  "two_way": true
+}

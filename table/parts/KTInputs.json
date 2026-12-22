@@ -1,0 +1,15 @@
+{
+  "$type": "timer",
+  "center": {
+    "x": 188.03704833984375,
+    "y": 2336.81494140625
+  },
+  "timer_enabled": false,
+  "timer_interval": 8,
+  "ui_locked": true,
+  "ui_visible": true,
+  "legacy_layer": 11,
+  "named_layer": "Temple_17",
+  "part_group": "Temple_17",
+  "desktop_backdrop": false
+}

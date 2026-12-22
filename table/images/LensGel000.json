@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "LensGel000.webp",
+  "width": 120,
+  "height": 120,
+  "alpha_test": -1.0,
+  "opaque": true
+}

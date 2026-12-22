@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "ForestRightTex.webp",
+  "width": 960,
+  "height": 960,
+  "alpha_test": -1.0,
+  "opaque": true
+}

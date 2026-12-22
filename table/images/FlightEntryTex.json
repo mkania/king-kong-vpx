@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "FlightEntryTex.webp",
+  "width": 452,
+  "height": 530,
+  "alpha_test": -1.0,
+  "opaque": true
+}

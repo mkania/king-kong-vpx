@@ -1,0 +1,92 @@
+{
+  "$type": "flasher",
+  "timer_enabled": false,
+  "timer_interval": 30,
+  "ui_locked": true,
+  "ui_visible": true,
+  "legacy_layer": 11,
+  "named_layer": "Silk",
+  "part_group": "Silk",
+  "dragpoints": [
+    {
+      "center": {
+        "x": 218.4921417236328,
+        "y": 1225.91796875
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 218.4921417236328,
+        "y": 1297.91796875
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 290.49212646484375,
+        "y": 1297.91796875
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 290.49212646484375,
+        "y": 1225.91796875
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    }
+  ],
+  "add_blend": 1,
+  "alignment": 1,
+  "desktop_backdrop": false,
+  "color": 12831351,
+  "ui_show_texture": true,
+  "alpha": 0,
+  "height": 1.2000000476837158,
+  "filter_amount": 100,
+  "filter_type": 0,
+  "depth_bias": -1850.0,
+  "rotation_x": 0.0,
+  "rotation_y": 0.0,
+  "rotation_z": 0.0,
+  "visible": true,
+  "glass_ambient": 0,
+  "glass_pad_bottom": 0.0,
+  "glass_pad_left": 0.0,
+  "glass_roughness": 0.0,
+  "glass_pad_right": 0.0,
+  "glass_pad_top": 0.0,
+  "image_b": "",
+  "image": "SilkBounce",
+  "image_src_link": "",
+  "lightmap": "",
+  "modulate_vs_add": 0.7599999904632568,
+  "render_mode": 0,
+  "render_style": 0,
+  "state_src_link": ""
+}

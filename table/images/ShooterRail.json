@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "ShooterRail.webp",
+  "width": 96,
+  "height": 2040,
+  "alpha_test": -1.0,
+  "opaque": true
+}

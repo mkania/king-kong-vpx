@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "ForestPitTex.webp",
+  "width": 880,
+  "height": 880,
+  "alpha_test": -1.0,
+  "opaque": true
+}

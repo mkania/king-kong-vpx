@@ -1,0 +1,27 @@
+{
+  "$type": "collection",
+  "parts": [
+    "MetalBarrier001",
+    "MetalBarrier003",
+    "MetalBarrier004",
+    "MetalBorder006",
+    "MetalBorder005",
+    "MetalBorder001",
+    "Wall010",
+    "Wall011",
+    "MetalBorder013",
+    "MetalBorder012",
+    "MetalBorder008",
+    "Wall044",
+    "Wall3",
+    "MetalBorder007",
+    "MetalBorder011",
+    "Wall039",
+    "Wall045",
+    "TempleLeftGuide",
+    "RiverDiverter"
+  ],
+  "fire_events": true,
+  "stop_single_events": false,
+  "group_elements": false
+}

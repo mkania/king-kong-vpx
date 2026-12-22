@@ -1,0 +1,92 @@
+{
+  "$type": "flasher",
+  "timer_enabled": false,
+  "timer_interval": 30,
+  "ui_locked": true,
+  "ui_visible": true,
+  "legacy_layer": 11,
+  "named_layer": "Inlay",
+  "part_group": "Inlay",
+  "dragpoints": [
+    {
+      "center": {
+        "x": 468.0,
+        "y": 1083.0
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 468.0,
+        "y": 1147.0
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 530.0,
+        "y": 1147.0
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 530.0,
+        "y": 1083.0
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    }
+  ],
+  "add_blend": 1,
+  "alignment": 1,
+  "desktop_backdrop": false,
+  "color": 12774911,
+  "ui_show_texture": true,
+  "alpha": 100,
+  "height": 0.49000000953674316,
+  "filter_amount": 100,
+  "filter_type": 0,
+  "depth_bias": -608.0,
+  "rotation_x": 0.0,
+  "rotation_y": 0.0,
+  "rotation_z": 0.0,
+  "visible": true,
+  "glass_ambient": 0,
+  "glass_pad_bottom": 0.0,
+  "glass_pad_left": 0.0,
+  "glass_roughness": 0.0,
+  "glass_pad_right": 0.0,
+  "glass_pad_top": 0.0,
+  "image_b": "",
+  "image": "Inlay047Field",
+  "image_src_link": "",
+  "lightmap": "PadL_1000FT",
+  "modulate_vs_add": 0.9200000166893005,
+  "render_mode": 0,
+  "render_style": 0,
+  "state_src_link": ""
+}

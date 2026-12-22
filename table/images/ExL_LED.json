@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "ExL_LED.webp",
+  "width": 128,
+  "height": 64,
+  "alpha_test": -1.0,
+  "opaque": true
+}

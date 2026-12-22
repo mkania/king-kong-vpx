@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "BakeShadeBlack.webp",
+  "width": 8,
+  "height": 8,
+  "alpha_test": -1.0,
+  "opaque": true
+}

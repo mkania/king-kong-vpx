@@ -1,0 +1,5 @@
+# Built tables (over GitHub's 100 MB file limit)
+*.vpx
+
+# Personal screen and camera settings VPX saves next to a table
+/*.ini

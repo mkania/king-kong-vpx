@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "GongFrame.webp",
+  "width": 499,
+  "height": 520,
+  "alpha_test": 1.0,
+  "opaque": true
+}

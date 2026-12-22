@@ -1,0 +1,20 @@
+{
+  "$type": "collection",
+  "parts": [
+    "LeftInlane",
+    "RightInlane",
+    "LeftOutlane001",
+    "LeftOutlane002",
+    "LeftOutlane003",
+    "LeftOutlane004",
+    "LeftOutlane005",
+    "LeftOutlane006",
+    "PadRightOutlane",
+    "PadCaveMade",
+    "Right001",
+    "RollKingKong"
+  ],
+  "fire_events": true,
+  "stop_single_events": false,
+  "group_elements": false
+}

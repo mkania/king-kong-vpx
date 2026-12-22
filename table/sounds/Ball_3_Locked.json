@@ -1,0 +1,8 @@
+{
+  "$type": "sound",
+  "import_path": "G:\\vPinball\\(WIP Tables)\\King Kong Stern\\Sounds\\Ball_3_Locked.mp3",
+  "output_target": "playfield",
+  "volume_offset": 0,
+  "left_right_offset": 0,
+  "rear_front_offset": 0
+}

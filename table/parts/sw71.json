@@ -1,0 +1,27 @@
+{
+  "$type": "spinner",
+  "center": {
+    "x": 585.864501953125,
+    "y": 500.8230285644531
+  },
+  "timer_enabled": false,
+  "timer_interval": 100,
+  "ui_locked": true,
+  "ui_visible": true,
+  "legacy_layer": 11,
+  "named_layer": "Temple_17",
+  "part_group": "Temple_17",
+  "damping": 0.9800000190734863,
+  "height": 60.000003814697266,
+  "image": "SpinnerKong2",
+  "length": 60.0,
+  "material": "Plastic",
+  "reflection_enabled": true,
+  "rotation": -7.0,
+  "elasticity": 0.30000001192092896,
+  "angle_max": 0.0,
+  "angle_min": 0.0,
+  "show_bracket": true,
+  "surface": "",
+  "visible": true
+}
