@@ -5259,7 +5259,7 @@ Sub PadKickTarget(e)
 		If d < 90 Then
 			' Send it back the way it came: down-left along the channel behind the train, clear of the
 			' gong VUK opening, so it runs the loop in reverse and leaves by the right orbit.
-			b.VelX = 40 * -0.862 : b.VelY = 40 * 0.507 : b.AngMomZ = 0
+			b.VelX = 60 * -0.862 : b.VelY = 60 * 0.507 : b.AngMomZ = 0
 		End If
 	Next
 	PlaySoundAt SoundFX("Popper", DOFContactors), KickTarget

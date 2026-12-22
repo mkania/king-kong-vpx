@@ -69,7 +69,7 @@ Settings, near the train code in the script:
 
 - When the game fires the kick target (coil 19), the ball is now sent back the way it came: around the loop and out the right orbit. Before, it was pushed down off the target into the gong VUK, which sent it up the ramp.
 - When the game does not fire the kick target, the ball still drops into the gong VUK as before.
-- The kick strength (40) is set in `Sub PadKickTarget`.
+- The kick strength (60) is set in `Sub PadKickTarget`. It was raised from 40 on a suggestion from the Discord community, to feel closer to the real machine.
 
 ### Center ramp art
 
