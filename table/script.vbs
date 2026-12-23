@@ -553,7 +553,11 @@ Const BallSize = 50						'Ball diameter in VPX units; must be 50
 Const BallMass = 1						'Ball mass must be 1
 Const tnob = 6							'Total number of balls the table can hold
 Const lob = 0							'Locked balls
-Const cGameName = "kkong_101h"
+' The game code (ROM set). With KongRom = "" the table uses 1.03 when VPMU knows it and its zip is there,
+' otherwise 1.01. To always use one set, name it here, e.g. KongRom = "kkong_101h".
+Const KongRom = ""
+Dim cGameName
+cGameName = "kkong_101h"
 Const B2ScGameName = "kingkong_moti"   ' the backglass and DOF name
 Const Spike2UseVPMU = True
 
@@ -916,7 +920,7 @@ Sub KongLoadControllers()
     Dim kongVPMU, kongCore
     On Error Resume Next
     Set kongVPMU = CreateObject("VPMU.Controller")
-    If Err.Number = 0 Then Set Controller = kongVPMU : Controller.GameName = cGameName
+    If Err.Number = 0 Then Set Controller = kongVPMU : KongPickRom kongVPMU : Controller.GameName = cGameName
     Err.Clear
     kongCore = IsObject(Eval("vpmTimer"))
     Err.Clear : On Error Goto 0
@@ -925,7 +929,7 @@ Sub KongLoadControllers()
         ' a stock spike2.vbs asks for VPX's own PinMAME, which has no SPIKE 2 sets: keep VPMU
         If IsObject(kongVPMU) Then If Not kongVPMU Is Nothing Then Set Controller = kongVPMU
     End If
-    Debug.Print "Kong start: " & kongStartText(kongCore) & " | VPMU=" & IsObject(kongVPMU)
+    Debug.Print "Kong start: " & cGameName & " | " & kongStartText(kongCore) & " | VPMU=" & IsObject(kongVPMU)
     kongGlass=False
     If B2SOnALT Then
         If IsObject(B2SController) Then
@@ -933,6 +937,19 @@ Sub KongLoadControllers()
         End If
     End If
     Debug.Print "Kong PT1 | B2S controller=" & kongGlass & " | " & B2ScGameName
+End Sub
+
+' Sets cGameName: the set named in KongRom, or else the newest one that is available.
+Sub KongPickRom(ByVal vpmu)
+    Dim rom, found
+    If KongRom <> "" Then cGameName = KongRom : Exit Sub
+    On Error Resume Next
+    For Each rom In Array("kkong_103h", "kkong_101h")
+        found = False
+        found = vpmu.Games(rom).Roms.Available
+        If Err.Number <> 0 Then found = False : Err.Clear
+        If found Then cGameName = rom : Exit Sub
+    Next
 End Sub
 
 Function kongStartText(c)
@@ -8356,8 +8373,8 @@ Sub PMServo(ByVal n,ByVal level)
     If kaLive Or (kaPunchAt<0 And Not kaShaking) Then pmWant(n)=kaRest(n) : pmMoving=True
 End Sub
 
-' Kong's scripted moves. VPMU 1.2.17 passes only the rest position at start-up, so the two moves
-' below stand in for the game's own. They switch off for good once real motor levels arrive.
+' Kong's scripted moves. VPMU 1.3.0 and older pass only the rest position at start-up, so the two moves
+' below stand in for the game's own. They switch off for good once real motor levels arrive (VPMU 1.4.0).
 ' Punch: when the train dumps two or more balls, he winds up and strikes, and the car tips as the arm lands.
 ' Shake: on the "select island scene" screen he turns and shakes his left arm in bursts.
 Const KongMoves = True               ' False = Kong stays still and the train tips at once

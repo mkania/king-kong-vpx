@@ -10,7 +10,7 @@ This repo holds the table unpacked into separate files, so changes can be tracke
 
 - Visual Pinball X 10.9
 - The VPMU plugin (VPMUnleashed), 1.2.16 or newer recommended
-- The `kkong_101h` ROM set (not included)
+- The `kkong_103h` ROM set (code 1.03, needs VPMU 1.4.0 or newer) or `kkong_101h` (code 1.01); not included
 
 ## What's in this repo
 
@@ -77,7 +77,7 @@ Settings, near the train code in the script:
 
 ### Kong's arm
 
-VPMU (tested on 1.2.17 and 1.3.0) passes Kong's motors only their rest position at start-up, so two of his moves are scripted, timed from a video of the real machine:
+With VPMU 1.4.0 the game moves Kong itself, on both ROM sets, and the table follows it. Older VPMU (tested on 1.2.17 and 1.3.0) passes Kong's motors only their rest position at start-up, so there two of his moves are scripted, timed from a video of the real machine:
 
 - **Train punch:** when the train dumps two or more balls (multiball start), Kong winds up and swings his left arm across the car, and the car tips as the arm lands, 0.6 seconds after the game's signal. Dumps with one ball or none tip at once, as before.
 - **Mode select shake:** while the "select island scene" screen is up, Kong turns and shakes his left arm in bursts. The script recognises the screen by a ball held in the gong VUK while the inserts pulse together.
@@ -156,6 +156,12 @@ The two straight wires in front of the train ran on toward the center spinner an
 - Its arrow is lamp 136. Before, the arrow was painted permanently lit and the lamp lit the playfield beside the sign.
 
 The sign lamps are handled in `Sub BSInput` and `Sub BSDraw` in the script. They were matched by the table's own lamp names.
+### ROM version
+
+- The table picks the game code itself when it starts: 1.03 (`kkong_103h`) if VPMU knows it and its zip is there, otherwise 1.01 (`kkong_101h`). Each keeps its own scores and settings.
+- To always use one version, set `KongRom` near the top of the script, e.g. `Const KongRom = "kkong_101h"`.
+- The first start of a new version can open Stern's Guided Setup menu: use the service keys (7 back, 8 minus, 9 plus, 0 select), then Save & Exit.
+
 ### VPMU start
 
 - The table uses VPMU 1.2.16's start: it makes VPMU's controller and names the game, and the plugin adds `spike2.vbs` itself. VPMU's "this table's script is out of date" notice no longer shows.
